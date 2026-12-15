@@ -82,6 +82,15 @@ resource "kubernetes_config_map_v1" "ama_metrics_settings" {
   }
 }
 
+locals {
+  # Flink and Spark jobs run in the compute namespaces, not the hub's. Without them here,
+  # Flink job metrics (uptime, records in/out) never reach the monitor page.
+  prometheus_scrape_namespaces = distinct(concat(
+    [local.orchestration_namespace],
+    [for namespace in local.compute_namespaces : namespace.name],
+  ))
+}
+
 resource "kubernetes_config_map_v1" "ama_metrics_prometheus_config" {
   metadata {
     name      = "ama-metrics-prometheus-config"
@@ -99,7 +108,7 @@ resource "kubernetes_config_map_v1" "ama_metrics_prometheus_config" {
           relabel_configs:
             - source_labels: [__meta_kubernetes_namespace]
               action: keep
-              regex: ${local.orchestration_namespace}
+              regex: "${join("|", local.prometheus_scrape_namespaces)}"
             - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
               action: keep
               regex: "true"
