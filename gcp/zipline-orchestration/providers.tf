@@ -8,8 +8,6 @@ provider "google-beta" {
   region  = local.cloud_args.region
 }
 
-data "google_client_config" "default" {}
-
 # Build the k8s providers from the running cluster. Auth via exec +
 # gke-gcloud-auth-plugin — a static access_token expires after an hour and will
 # abort a slow apply (chart install + SQL + Bigtable in one graph). See §5.2.

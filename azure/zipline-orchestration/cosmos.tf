@@ -36,7 +36,7 @@ resource "azurerm_cosmosdb_sql_database" "fetcher" {
 
 # Containers - Batch Tables (multi-level partition: /dataset and /keyHash)
 resource "azurerm_cosmosdb_sql_container" "groupby_batch" {
-  count = local.deploy_fetcher ? 1 : 0
+  count                 = local.deploy_fetcher ? 1 : 0
   name                  = "groupby_batch"
   resource_group_name   = azurerm_resource_group.main.name
   account_name          = azurerm_cosmosdb_account.fetcher[0].name
@@ -49,7 +49,7 @@ resource "azurerm_cosmosdb_sql_container" "groupby_batch" {
 
 # Containers - Streaming Tables (multi-level partition: /dataset and /keyHashDay)
 resource "azurerm_cosmosdb_sql_container" "groupby_streaming" {
-  count = local.deploy_fetcher ? 1 : 0
+  count                 = local.deploy_fetcher ? 1 : 0
   name                  = "groupby_streaming"
   resource_group_name   = azurerm_resource_group.main.name
   account_name          = azurerm_cosmosdb_account.fetcher[0].name
@@ -62,7 +62,7 @@ resource "azurerm_cosmosdb_sql_container" "groupby_streaming" {
 
 # Containers - Metadata Tables (single partition: /keyHash)
 resource "azurerm_cosmosdb_sql_container" "chronon_metadata" {
-  count = local.deploy_fetcher ? 1 : 0
+  count                 = local.deploy_fetcher ? 1 : 0
   name                  = "chronon_metadata"
   resource_group_name   = azurerm_resource_group.main.name
   account_name          = azurerm_cosmosdb_account.fetcher[0].name
@@ -73,7 +73,7 @@ resource "azurerm_cosmosdb_sql_container" "chronon_metadata" {
 }
 
 resource "azurerm_cosmosdb_sql_container" "enhanced_stats" {
-  count = local.deploy_fetcher ? 1 : 0
+  count                 = local.deploy_fetcher ? 1 : 0
   name                  = "enhanced_stats"
   resource_group_name   = azurerm_resource_group.main.name
   account_name          = azurerm_cosmosdb_account.fetcher[0].name
@@ -84,7 +84,7 @@ resource "azurerm_cosmosdb_sql_container" "enhanced_stats" {
 }
 
 resource "azurerm_cosmosdb_sql_container" "data_quality_metrics_batch" {
-  count = local.deploy_fetcher ? 1 : 0
+  count                 = local.deploy_fetcher ? 1 : 0
   name                  = "data_quality_metrics_batch"
   resource_group_name   = azurerm_resource_group.main.name
   account_name          = azurerm_cosmosdb_account.fetcher[0].name
@@ -95,7 +95,7 @@ resource "azurerm_cosmosdb_sql_container" "data_quality_metrics_batch" {
 }
 
 resource "azurerm_cosmosdb_sql_container" "table_partitions" {
-  count = local.deploy_fetcher ? 1 : 0
+  count                 = local.deploy_fetcher ? 1 : 0
   name                  = "table_partitions"
   resource_group_name   = azurerm_resource_group.main.name
   account_name          = azurerm_cosmosdb_account.fetcher[0].name

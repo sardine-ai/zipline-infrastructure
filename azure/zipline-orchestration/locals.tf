@@ -249,7 +249,6 @@ locals {
     "prometheus.io/port"   = tostring(local.hub_metrics_port)
     "prometheus.io/path"   = "/metrics"
   } : {}
-  auth_enabled             = try(var.orchestration.auth.enabled, false)
   artifact_prefix_location = trimprefix(trimprefix(trimspace(local.deployment.artifact_prefix), "abfss://"), "wasbs://")
   artifact_container_name  = split("@", local.artifact_prefix_location)[0]
   logs_container_name      = local.cloud_args.logs_container_name != "" ? local.cloud_args.logs_container_name : "zipline-logs-${local.deployment.customer_name}"

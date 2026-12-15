@@ -592,7 +592,7 @@ resource "aws_iam_policy" "databricks_secrets_policy" {
           data.aws_secretsmanager_secret.databricks["credential"].arn,
         ]
       }
-    ], [
+      ], [
       for name, key in data.aws_kms_key.databricks : {
         Effect   = "Allow"
         Action   = ["kms:Decrypt"]

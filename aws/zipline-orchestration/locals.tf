@@ -29,7 +29,7 @@ locals {
     glue_schema_registry_name            = ""
     msk_cluster_arn                      = ""
     databricks_client_id                 = ""
-    databricks_client_secret_arn          = ""
+    databricks_client_secret_arn         = ""
     databricks_credential_arn            = ""
     amp_workspace_arn                    = ""
     encryption_kms_key_arn               = ""
@@ -344,9 +344,9 @@ locals {
   module_orchestration = merge(var.orchestration, {
     # On by default here (not in the module) because this root always supplies
     # the StarRocks storage config that Data Explorer needs.
-    data_explorer        = { enabled = try(var.orchestration.data_explorer.enabled, true) }
+    data_explorer = { enabled = try(var.orchestration.data_explorer.enabled, true) }
     # On by default: dynamic profiles and online fetches are served by the fetcher.
-    deployment = merge(local.deployment, { deploy_fetcher = local.deploy_fetcher })
+    deployment           = merge(local.deployment, { deploy_fetcher = local.deploy_fetcher })
     extra_secret_objects = []
     secrets = merge(try(var.orchestration.secrets, {}), {
       extra_secret_objects = []
@@ -467,7 +467,7 @@ locals {
     fetcher_env = concat(local.fetcher_ooc == null ? [] : [{
       name  = "FETCHER_OOC_TOPIC_INFO"
       value = local.fetcher_ooc_topic_info
-    }], [
+      }], [
       { name = "PROVIDER", value = "AWS" },
       { name = "KV_TABLE_PREFIX", value = local.cloud_args.kv_table_prefix },
       { name = "KV_ENABLE_TTL", value = tostring(local.cloud_args.kv_enable_ttl) },
