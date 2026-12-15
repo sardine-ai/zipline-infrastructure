@@ -8,7 +8,7 @@ locals {
   #   - empty                        => create as zipline-<customer>-spark-libs
   #   - name set, create knob unset  => attach existing (TF only grants) — AWS parity
   #   - name set, create knob true   => create under that name
-  spark_libs_bucket_name = local.cloud_args.spark_libs_bucket != "" ? local.cloud_args.spark_libs_bucket : "zipline-${local.name_prefix}-spark-libs"
+  spark_libs_bucket_name   = local.cloud_args.spark_libs_bucket != "" ? local.cloud_args.spark_libs_bucket : "zipline-${local.name_prefix}-spark-libs"
   create_spark_libs_bucket = local.cloud_args.spark_libs_bucket == "" || local.cloud_args.create_spark_libs_bucket
 
   # Buckets the four GSAs read/write. Separated out so identity.tf can
@@ -90,17 +90,8 @@ resource "google_storage_bucket" "spark_libs" {
 # this zero-byte placeholder the Spark History Server exits FileNotFound before
 # any Spark job has written events. Mirrors AWS's spark_events_prefix S3 object.
 resource "google_storage_bucket_object" "spark_events_prefix" {
-  name          = "spark-events/"
-  bucket        = google_storage_bucket.warehouse.name
-  content       = " "
-  content_type  = "application/x-directory"
-}
-
-# Read-only reference to the shared warehouse bucket (zipline-warehouse-canary)
-# so IAM bindings in identity.tf can target it. The bucket is managed outside
-# this stack — bucket-level IAM accepts any principal, so a data source works
-# whether it lives in canary-443022 or another project (R12 §16 open item 4).
-data "google_storage_bucket" "shared_warehouse" {
-  count = trimspace(tostring(local.cloud_args.shared_warehouse_bucket)) != "" ? 1 : 0
-  name  = local.cloud_args.shared_warehouse_bucket
+  name         = "spark-events/"
+  bucket       = google_storage_bucket.warehouse.name
+  content      = " "
+  content_type = "application/x-directory"
 }

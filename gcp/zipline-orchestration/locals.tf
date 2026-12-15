@@ -1,78 +1,78 @@
 locals {
   cloud_args_input = merge({
     # Required (no default): project_id, region.
-    enable_apis                         = true
-    cluster_name                        = ""
-    network                             = ""
-    subnet                              = ""
-    node_cidr                           = ""
-    pods_cidr                           = ""
-    services_cidr                       = ""
-    enable_private_nodes                = false
-    enable_private_endpoint             = false
-    master_ipv4_cidr_block              = "172.16.0.0/28"
-    authorized_networks                 = []
-    gke_release_channel                 = "regular"
-    maintenance_window                  = "Saturday 02:00-06:00"
-    system_machine_type                 = "n2-standard-16"
-    compute_machine_type                = "c4a-standard-8"
-    executor_machine_type               = "c4a-standard-8-lssd"
-    autoscaling_profile                 = "OPTIMIZE_UTILIZATION"
-    storage_class                       = "premium-rwo"
-    logging_components                  = ["APISERVER", "CONTROLLER_MANAGER", "SCHEDULER", "SYSTEM_COMPONENTS", "WORKLOADS"]
+    enable_apis             = true
+    cluster_name            = ""
+    network                 = ""
+    subnet                  = ""
+    node_cidr               = ""
+    pods_cidr               = ""
+    services_cidr           = ""
+    enable_private_nodes    = false
+    enable_private_endpoint = false
+    master_ipv4_cidr_block  = "172.16.0.0/28"
+    authorized_networks     = []
+    gke_release_channel     = "regular"
+    maintenance_window      = "Saturday 02:00-06:00"
+    system_machine_type     = "n2-standard-16"
+    compute_machine_type    = "c4a-standard-8"
+    executor_machine_type   = "c4a-standard-8-lssd"
+    autoscaling_profile     = "OPTIMIZE_UTILIZATION"
+    storage_class           = "premium-rwo"
+    logging_components      = ["APISERVER", "CONTROLLER_MANAGER", "SCHEDULER", "SYSTEM_COMPONENTS", "WORKLOADS"]
     # CADVISOR/KUBELET are what put container_cpu_* / container_memory_* in GMP at all — the
     # AWS stack gets them from the `cadvisor` job in aws/zipline-orchestration/observability.tf,
     # and /monitor/crucible's container CPU-throttling and working-set charts read them.
-    monitoring_components               = ["SYSTEM_COMPONENTS", "APISERVER", "SCHEDULER", "CONTROLLER_MANAGER", "STORAGE", "HPA", "POD", "DAEMONSET", "DEPLOYMENT", "STATEFULSET", "CADVISOR", "KUBELET"]
-    warehouse_bucket                    = ""
-    shared_warehouse_bucket             = ""
-    additional_data_buckets             = []
-    additional_flink_buckets            = []
-    additional_flink_readonly_buckets   = []
-    spark_libs_bucket                   = ""
-    create_spark_libs_bucket            = false
-    logs_bucket                         = ""
-    artifact_repository                 = ""
-    extra_secret_ids                    = []
-    extra_external_secrets              = []
-    auth_secret_id                      = ""
-    personnel_emails                    = []
-    cmek_key_id                         = ""
-    ingress_load_balancer_ip            = ""
-    ingress_traffic_policy              = "Cluster"
-    gke_deletion_protection             = true
-    gke_cost_allocation                 = true
-    bucket_force_destroy                = false
+    monitoring_components             = ["SYSTEM_COMPONENTS", "APISERVER", "SCHEDULER", "CONTROLLER_MANAGER", "STORAGE", "HPA", "POD", "DAEMONSET", "DEPLOYMENT", "STATEFULSET", "CADVISOR", "KUBELET"]
+    warehouse_bucket                  = ""
+    shared_warehouse_bucket           = ""
+    additional_data_buckets           = []
+    additional_flink_buckets          = []
+    additional_flink_readonly_buckets = []
+    spark_libs_bucket                 = ""
+    create_spark_libs_bucket          = false
+    logs_bucket                       = ""
+    artifact_repository               = ""
+    extra_secret_ids                  = []
+    extra_external_secrets            = []
+    auth_secret_id                    = ""
+    personnel_emails                  = []
+    cmek_key_id                       = ""
+    ingress_load_balancer_ip          = ""
+    ingress_traffic_policy            = "Cluster"
+    gke_deletion_protection           = true
+    gke_cost_allocation               = true
+    bucket_force_destroy              = false
     # Cloud SQL knobs
-    database_name                       = "execution_info"
-    database_username                   = "locker_user"
-    database_version                    = "POSTGRES_16"
-    cloudsql_tier                       = "db-custom-4-16384"
-    cloudsql_availability_type          = "REGIONAL"
-    cloudsql_edition                    = "ENTERPRISE"
-    cloudsql_disk_size                  = 20
-    cloudsql_disk_autoresize_limit      = 100
-    cloudsql_max_connections            = 300
-    cloudsql_backup_retention_days      = 7
-    cloudsql_query_insights             = false
-    database_deletion_protection        = true
-    database_create_final_backup        = true
+    database_name                        = "execution_info"
+    database_username                    = "locker_user"
+    database_version                     = "POSTGRES_16"
+    cloudsql_tier                        = "db-custom-4-16384"
+    cloudsql_availability_type           = "REGIONAL"
+    cloudsql_edition                     = "ENTERPRISE"
+    cloudsql_disk_size                   = 20
+    cloudsql_disk_autoresize_limit       = 100
+    cloudsql_max_connections             = 300
+    cloudsql_backup_retention_days       = 7
+    cloudsql_query_insights              = false
+    database_deletion_protection         = true
+    database_create_final_backup         = true
     database_deny_maintenance_start_date = "2026-01-01"
     database_deny_maintenance_end_date   = "2026-01-14"
     # Bigtable knobs
-    bigtable_instance                   = ""
-    bigtable_zone                       = ""
-    bigtable_min_nodes                  = 1
-    bigtable_max_nodes                  = 10
-    bigtable_cpu_target                 = 60
-    bigtable_storage_target_gib         = 2560
-    bigtable_deletion_protection        = true
-    secret_deletion_protection          = true
+    bigtable_instance            = ""
+    bigtable_zone                = ""
+    bigtable_min_nodes           = 1
+    bigtable_max_nodes           = 10
+    bigtable_cpu_target          = 60
+    bigtable_storage_target_gib  = 2560
+    bigtable_deletion_protection = true
+    secret_deletion_protection   = true
     # Bigtable bulk loader passed to jobs as UPLOADER. "spark" because team output
     # goes to Polaris, which the BigQuery loader can't read.
-    kv_bulk_uploader                    = "spark"
+    kv_bulk_uploader = "spark"
     # DNS / Cloudflare (optional)
-    cloudflare_record_name              = ""
+    cloudflare_record_name = ""
   }, var.gcp)
 
   # Bucket names are global, so the default derives from customer_name.
@@ -87,20 +87,14 @@ locals {
   name_prefix                   = local.deployment.customer_name
   orchestration_namespace       = try(local.install.namespace, "zipline-system")
   orchestration_service_account = try(var.orchestration.service_account.name, "orchestration-sa")
-  compute_namespace_prefix      = try(local.cloud_args.compute_namespace_prefix, "zipline-")
-  spark_service_account         = try(var.orchestration.compute.spark_service_account, "spark-operator-spark")
-  flink_service_account         = try(var.orchestration.compute.flink_service_account, "flink")
-
-  compute_namespaces = try(var.orchestration.compute.namespaces, [{ name = try(var.orchestration.compute.default_namespace, "zipline-default"), team = "default" }])
-
-  cost_tracking         = try(var.orchestration.cost_tracking, {})
+  cost_tracking                 = try(var.orchestration.cost_tracking, {})
   # On by default; until the billing export exists the daily job fails with a message saying so.
   cost_tracking_enabled = try(local.cost_tracking.enabled, true)
   # The onboarding doc asks customers to export to <cluster project>.billing_export.
   cost_billing_export_dataset = try(local.cost_tracking.billing_export_dataset, "") != "" ? local.cost_tracking.billing_export_dataset : "${local.cloud_args.project_id}.billing_export"
   cost_billing_export_project = split(".", local.cost_billing_export_dataset)[0]
 
-  bigtable_zone = local.cloud_args.bigtable_zone != "" ? local.cloud_args.bigtable_zone : "${local.cloud_args.region}-a"
+  bigtable_zone          = local.cloud_args.bigtable_zone != "" ? local.cloud_args.bigtable_zone : "${local.cloud_args.region}-a"
   bigtable_instance_name = local.cloud_args.bigtable_instance != "" ? local.cloud_args.bigtable_instance : "zipline-${local.name_prefix}-instance"
 
   auth_saml_enabled = try(var.orchestration.auth.sso_use_saml, false)
@@ -147,8 +141,8 @@ locals {
     value = google_secret_manager_secret.polaris_engine_credential.id
   }
 
-  hub_metrics_reader   = try(var.orchestration.hub.chronon_metrics_reader, try(var.orchestration.hub.metricsReader, "prometheus"))
-  hub_metrics_port     = try(var.orchestration.hub.metrics_port, try(var.orchestration.hub.metricsPort, 8905))
+  hub_metrics_reader = try(var.orchestration.hub.chronon_metrics_reader, try(var.orchestration.hub.metricsReader, "prometheus"))
+  hub_metrics_port   = try(var.orchestration.hub.metrics_port, try(var.orchestration.hub.metricsPort, 8905))
   hub_prometheus_pod_annotations = local.hub_metrics_reader == "prometheus" ? {
     "prometheus.io/scrape" = "true"
     "prometheus.io/port"   = tostring(local.hub_metrics_port)
@@ -158,9 +152,9 @@ locals {
   module_orchestration = merge(var.orchestration, {
     # On by default here (not in the module) because this root always supplies
     # the StarRocks storage config that Data Explorer needs.
-    data_explorer        = { enabled = try(var.orchestration.data_explorer.enabled, true) }
+    data_explorer = { enabled = try(var.orchestration.data_explorer.enabled, true) }
     # On by default: dynamic profiles and online fetches are served by the fetcher.
-    deployment = merge(local.deployment, { deploy_fetcher = local.deploy_fetcher })
+    deployment           = merge(local.deployment, { deploy_fetcher = local.deploy_fetcher })
     extra_secret_objects = []
     secrets = merge(try(var.orchestration.secrets, {}), {
       extra_secret_objects = []
@@ -331,9 +325,9 @@ locals {
               projectID = local.cloud_args.project_id
               auth = {
                 workloadIdentity = {
-                  clusterLocation   = local.cloud_args.region
-                  clusterName       = local.cluster_name
-                  clusterProjectID  = local.cloud_args.project_id
+                  clusterLocation  = local.cloud_args.region
+                  clusterName      = local.cluster_name
+                  clusterProjectID = local.cloud_args.project_id
                   serviceAccountRef = {
                     name      = local.eso_store_service_account_name
                     namespace = local.orchestration_namespace
