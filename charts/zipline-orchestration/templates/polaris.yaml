@@ -309,10 +309,7 @@ spec:
                   if [ -z "$salt" ]; then
                     return 0
                   fi
-                  tmp="$(mktemp)"
-                  printf "%s:%s" "$row_client_secret" "$salt" > "$tmp"
-                  hash_line="$(sha256sum "$tmp")"
-                  rm -f "$tmp"
+                  hash_line="$(printf "%s:%s" "$row_client_secret" "$salt" | sha256sum)"
                   hash="${hash_line%% *}"
                   psql "$PG_POLARIS_URL" --set=ON_ERROR_STOP=1 -q -c "UPDATE polaris_schema.principal_authentication_data SET main_secret_hash = '$hash', secondary_secret_hash = '$hash' WHERE realm_id = '$row_realm' AND principal_client_id = '$row_client_id';"
                   echo "Reconciled Polaris auth row for realm=$row_realm client=$row_client_id"
@@ -331,10 +328,7 @@ spec:
                   if [ -z "$salt" ]; then
                     return 0
                   fi
-                  tmp="$(mktemp)"
-                  printf "%s:%s" "$row_client_secret" "$salt" > "$tmp"
-                  hash_line="$(sha256sum "$tmp")"
-                  rm -f "$tmp"
+                  hash_line="$(printf "%s:%s" "$row_client_secret" "$salt" | sha256sum)"
                   hash="${hash_line%% *}"
                   psql "$PG_POLARIS_URL" --set=ON_ERROR_STOP=1 -q -c "UPDATE polaris_schema.principal_authentication_data SET principal_client_id = '$row_client_id', main_secret_hash = '$hash', secondary_secret_hash = '$hash' WHERE realm_id = '$row_realm' AND principal_id = $principal_id;"
                   psql "$PG_POLARIS_URL" --set=ON_ERROR_STOP=1 -q -c "UPDATE polaris_schema.entities SET internal_properties = jsonb_set(internal_properties, '{client_id}', to_jsonb('$row_client_id'::text), true) WHERE realm_id = '$row_realm' AND id = $principal_id;"
