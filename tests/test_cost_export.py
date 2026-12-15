@@ -175,7 +175,7 @@ class GcpCostExportValuesTest(unittest.TestCase):
     def evaluate(self, cost_tracking):
         self.assertTrue(TERRAFORM, "Install Terraform/OpenTofu or set TERRAFORM")
         source = (ROOT / "gcp/zipline-orchestration/locals.tf").read_text()
-        cost_locals = source.split("  cost_tracking         =", 1)[1].split("\n\n", 1)[0]
+        cost_locals = source.split("  cost_tracking ", 1)[1].split("=", 1)[1].split("\n\n", 1)[0]
         cost_values = source.split("    costExport = {", 1)[1].split("\n    nodepoolExporter = {", 1)[0]
         with tempfile.TemporaryDirectory(prefix="gcp-cost-export-") as directory:
             fixture = Path(directory)
