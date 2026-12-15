@@ -87,7 +87,8 @@ locals {
   name_prefix                   = local.deployment.customer_name
   orchestration_namespace       = try(local.install.namespace, "zipline-system")
   orchestration_service_account = try(var.orchestration.service_account.name, "orchestration-sa")
-  cost_tracking                 = try(var.orchestration.cost_tracking, {})
+
+  cost_tracking = try(var.orchestration.cost_tracking, {})
   # On by default; until the billing export exists the daily job fails with a message saying so.
   cost_tracking_enabled = try(local.cost_tracking.enabled, true)
   # The onboarding doc asks customers to export to <cluster project>.billing_export.
