@@ -1,0 +1,49 @@
+name: Infrastructure lint
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.10.6
+          tofu_wrapper: false
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.58.1
+      - name: Check OpenTofu formatting
+        run: tofu fmt -check -recursive -diff
+      - name: Lint OpenTofu modules
+        run: tflint --recursive
+
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Conftest
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/open-policy-agent/conftest/releases/download/v0.62.0/conftest_0.62.0_Linux_x86_64.tar.gz | tar xz conftest
+          echo '662883d33542df02efbf6505de08f307a3e9d15fb40d189a853b76e38d8d31f2  conftest' | sha256sum -c -
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Check Rego formatting and run policy tests
+        run: |
+          conftest fmt --check policy/*.rego
+          conftest verify
+      - name: Check each OpenTofu module
+        run: |
+          for dir in aws/* azure/* gcp/* modules/*; do
+            conftest test --combine "$dir"/*.tf
+          done
