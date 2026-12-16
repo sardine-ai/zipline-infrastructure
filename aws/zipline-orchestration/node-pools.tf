@@ -78,7 +78,7 @@ locals {
     spark-executor = {
       engine        = "spark"
       role          = "executor"
-      capacity_type = "spot"
+      capacity_type = "on-demand"
       limits        = { cpu = "1000", memory = "4000Gi" }
     }
     flink = {
@@ -88,10 +88,9 @@ locals {
       limits        = { cpu = "1100", memory = "4400Gi" }
     }
     # Ray training. Shared across teams, same as the Spark and Flink pools.
-    # On-demand for both roles, unlike spark-executor: training runs once with
-    # no retry (platform#1383), so a spot reclaim loses the whole run rather
-    # than one task. CPU-only for now; GPU needs its own pool and instance
-    # requirements. Karpenter provisions from zero, so an idle pool costs
+    # On-demand for both roles: training runs once with no retry
+    # (platform#1383), so a spot reclaim would lose the whole run. CPU-only
+    # for now; GPU needs its own pool and instance requirements. Karpenter provisions from zero, so an idle pool costs
     # nothing -- limits are the ceiling, not a reservation.
     ray-control = {
       engine        = "ray"

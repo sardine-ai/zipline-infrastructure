@@ -119,6 +119,11 @@ compute:
     eventLogDir: ""
     imagePullPolicy: "Always"
     chrononJarPath: "/opt/chronon/chronon-spark.jar"
+    # Spark operator retries a driver pod the API server rejected, e.g. on a full
+    # team ResourceQuota, then fails the job after about this many seconds.
+    # Set both to 0 to fail on the first rejection.
+    submissionRetries: 3
+    submissionTimeoutSeconds: 240
   flinkDefaults:
     image: ziplineai/flink:1.20.3-spark4
     serviceAccount: flink

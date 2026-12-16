@@ -88,6 +88,10 @@ spec:
               value: {{ include "zipline-orchestration.sparkImage" . | quote }}
             - name: CRUCIBLE_SPARK_SERVICE_ACCOUNT
               value: "{{ .Values.compute.serviceAccount.sparkName }}"
+            - name: CRUCIBLE_SPARK_SUBMISSION_RETRIES
+              value: {{ .Values.compute.sparkDefaults.submissionRetries | default 0 | quote }}
+            - name: CRUCIBLE_SPARK_SUBMISSION_TIMEOUT_SECONDS
+              value: {{ .Values.compute.sparkDefaults.submissionTimeoutSeconds | default 0 | quote }}
             - name: CRUCIBLE_COMPUTE_NAMESPACE_TEMPLATE_DIR
               value: "/etc/zipline/compute-namespace"
             {{- if not .Values.compute.rbac.hubManagesNamespaces }}

@@ -206,7 +206,7 @@ class SharedComputePoolTest(unittest.TestCase):
             }])
             requirements = {r["key"]: r for r in template["spec"]["requirements"]}
             self.assertEqual(requirements["karpenter.sh/capacity-type"]["values"],
-                             ["spot"] if name == "spark-executor" else ["on-demand"])
+                             ["on-demand"])
             self.assertEqual(requirements["kubernetes.io/arch"]["values"], ["arm64"])
             self.assertEqual(requirements["karpenter.k8s.aws/instance-category"]["values"], ["c", "m", "r"])
             self.assertEqual(requirements["karpenter.k8s.aws/instance-generation"]["values"], ["6"])
@@ -288,7 +288,7 @@ class SharedComputePoolTest(unittest.TestCase):
                              {"key": "karpenter.k8s.aws/instance-local-nvme", "operator": "Exists"}
                              if name == "spark-executor" else None)
             self.assertEqual(requirements["karpenter.sh/capacity-type"]["values"],
-                             ["spot"] if name == "spark-executor" else ["on-demand"])
+                             ["on-demand"])
             self.assertEqual(requirements["kubernetes.io/os"]["values"], ["linux"])
             self.assertEqual(requirements["kubernetes.io/arch"]["values"], ["arm64"])
         self.assertEqual(pools["system"]["limits"], {"cpu": "1000", "memory": "4000Gi"})

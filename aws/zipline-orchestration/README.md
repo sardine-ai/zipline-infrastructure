@@ -385,7 +385,7 @@ for Zipline system services and three compute NodePools shared by all teams:
 
 Compute nodes carry engine and workload labels and a
 `zipline.ai/workload=<engine>:NoSchedule` taint. Spark drivers use the on-demand
-driver pool, and executors use the Spot executor pool. The Flink pool uses
+driver pool, and executors use the on-demand executor pool. The Flink pool uses
 on-demand capacity for both JobManagers and TaskManagers.
 Team and role labels stay on pods. Adding a team namespace does not add NodePools.
 Namespace ResourceQuotas, including mode-scoped quotas, enforce team budgets.
