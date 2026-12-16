@@ -475,7 +475,7 @@ counts; regional totals can exceed the values shown below.
 | --- | --- | --- |
 | `system` | on-demand | 1 / 3 |
 | `spark-driver` | on-demand | 1 / 10 |
-| `spark-executor` | spot | 0 / 14 |
+| `spark-executor` | on-demand | 0 / 14 |
 | `flink` | on-demand | 0 / 16 |
 | `ray-control` | on-demand | 0 / 4 |
 | `ray-worker` | on-demand | 0 / 8 |

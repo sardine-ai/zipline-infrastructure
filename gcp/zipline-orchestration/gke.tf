@@ -47,7 +47,7 @@ locals {
     }
     spark-executor = {
       machine_type  = local.cloud_args.executor_machine_type
-      capacity_type = "spot"
+      capacity_type = "on-demand"
       disk_size_gb  = 100
       min_count     = 0
       max_count     = 14
