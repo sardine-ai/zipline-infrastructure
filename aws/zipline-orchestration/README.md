@@ -678,6 +678,20 @@ covered by a typed input above.
 Prefer typed inputs over raw Helm values. Use `extra_values` for intentional
 one-off overrides that should remain local to an environment.
 
+## Standby
+
+`crucible-down.sh` scales every Deployment and StatefulSet outside `kube-system` to 0 and suspends CronJobs and
+ScheduledSparkApplications, so Karpenter removes all of its nodes. The EKS control plane, the managed node group, RDS,
+DynamoDB and S3 keep running. `crucible-up.sh` restores the saved replica counts and waits for the hub.
+
+```bash
+./crucible-down.sh [cluster-name] [region]   # defaults: crucible-eks us-west-2
+./crucible-up.sh [cluster-name] [region]
+```
+
+On crucible (3 x `t3a.medium` node group, `db.t4g.medium` RDS) a down took about 6 minutes and an up had every pod
+ready in under 3 minutes. A `tofu apply` that re-renders a helm release while in standby resets that release's replicas.
+
 ## Outputs
 
 The most commonly used outputs are:
